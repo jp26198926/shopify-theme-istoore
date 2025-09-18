@@ -2,160 +2,272 @@
   <br>
     <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
   <br>
-  Shopify Skeleton Theme
+  iStoore - Modern Shopify Theme
 </h1>
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
+A modern, performance-optimized Shopify theme built for the iStoore e-commerce platform. Built on the Shopify Skeleton foundation with custom enhancements, modularity, and modern best practices in mind.
 
 <p align="center">
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Shopify-Theme-96bf47.svg" alt="Shopify Theme"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Status-In%20Development-orange.svg" alt="Status"></a>
 </p>
 
-## Getting started
+## 🎯 Project Overview
+
+**iStoore Theme** is a custom Shopify theme designed specifically for modern e-commerce needs. Built on the latest Shopify theme architecture (2025), it provides a solid foundation for creating fast, responsive, and highly customizable online stores.
+
+### ✨ Key Features
+
+- 🚀 **Performance Optimized** - Critical CSS, font display swap, minimal bundle size
+- 📱 **Mobile-First Design** - Responsive layouts that work on all devices
+- 🎨 **Customizable** - Easy-to-use theme settings and CSS variables
+- ♿ **Accessible** - Semantic HTML and ARIA compliance
+- 🌍 **International Ready** - Multi-language support built-in
+- 🔧 **Developer Friendly** - Modern tooling and best practices
+
+## 🛠️ Development Status
+
+This theme is currently in active development. Here's what's planned:
+
+### ✅ Completed
+
+- [x] Modern Shopify theme architecture
+- [x] Performance-optimized foundation
+- [x] Basic product and collection templates
+- [x] Responsive header and navigation
+- [x] CSS variables system
+- [x] Internationalization setup
+
+### 🚧 In Progress
+
+- [ ] Enhanced product gallery and variants
+- [ ] Advanced cart functionality
+- [ ] Collection filtering and search
+- [ ] Customer account pages
+- [ ] Blog and content pages
+
+### 📋 Planned
+
+- [ ] Advanced SEO optimizations
+- [ ] Marketing integrations
+- [ ] Analytics setup
+- [ ] Performance monitoring
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Before starting, ensure you have the latest Shopify CLI installed:
+Make sure you have the following tools installed:
 
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
+- **[Shopify CLI](https://shopify.dev/docs/api/shopify-cli)** - Essential for theme development and deployment
+- **[Node.js](https://nodejs.org/)** (v16+) - For running build tools and scripts
+- **[Git](https://git-scm.com/)** - Version control
 
-If you use VS Code:
+**Recommended VS Code Extensions:**
 
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
+- [Shopify Liquid](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) - Syntax highlighting and linting
+- [Theme Check](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) - Code quality and best practices
 
-### Clone
+### 📥 Installation
 
-Clone this repository using Git or Shopify CLI:
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/jp26198926/shopify-theme-istoore.git
+   cd shopify-theme-istoore
+   ```
+
+2. **Connect to your Shopify store:**
+
+   ```bash
+   shopify theme dev
+   ```
+
+3. **Start development:**
+   ```bash
+   # This will start a local development server with hot reload
+   shopify theme dev
+   ```
+
+### 🔧 Development Workflow
 
 ```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
-```
-
-### Preview
-
-Preview this theme using Shopify CLI:
-
-```bash
+# Preview changes locally
 shopify theme dev
+
+# Push changes to a development theme
+shopify theme push --unpublished
+
+# Pull latest changes from live theme
+shopify theme pull
+
+# Deploy to live store (use with caution)
+shopify theme push --live
 ```
 
-## Theme architecture
+## 🏗️ Theme Architecture
+
+This theme follows Shopify's modern architecture patterns for maximum flexibility and performance:
 
 ```bash
-.
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
+📁 shopify-theme-istoore/
+├── 📄 assets/          # Static files (CSS, JS, images, fonts)
+│   ├── critical.css    # Above-the-fold styles
+│   └── *.svg          # Icon assets
+├── 🧩 blocks/          # Reusable UI components
+│   ├── text.liquid     # Text content blocks
+│   └── group.liquid    # Container blocks
+├── ⚙️ config/          # Theme settings and configuration
+│   ├── settings_schema.json  # Customization options
+│   └── settings_data.json    # Current settings values
+├── 📐 layout/          # Page layout templates
+│   ├── theme.liquid    # Main site wrapper
+│   └── password.liquid # Password page layout
+├── 🌍 locales/         # Translation files
+│   └── en.default.json # English translations
+├── 📑 sections/        # Page building blocks
+│   ├── header.liquid   # Site navigation
+│   ├── footer.liquid   # Site footer
+│   ├── product.liquid  # Product pages
+│   └── *.liquid       # Other page sections
+├── 🔧 snippets/        # Reusable code fragments
+│   ├── css-variables.liquid  # Dynamic CSS variables
+│   ├── meta-tags.liquid      # SEO meta tags
+│   └── image.liquid          # Image rendering
+└── 📋 templates/       # Page structure definitions
+    ├── index.json      # Homepage layout
+    ├── product.json    # Product page layout
+    └── *.json         # Other page layouts
 ```
 
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
+### 🎯 Key Concepts
 
-### Templates
+- **JSON Templates**: Modern template system for flexible page layouts
+- **Section Groups**: Organized header/footer management
+- **Theme Blocks**: Modular, reusable components
+- **CSS Variables**: Dynamic styling connected to theme settings
+- **Performance First**: Optimized loading and minimal bundle sizes
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
+## 🎨 Customization Guide
 
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
+### Theme Settings
 
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
+Access theme customization through your Shopify admin:
+`Online Store > Themes > Customize`
 
-### Sections
+**Available Settings:**
 
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
+- 🎨 **Colors**: Background, foreground, and accent colors
+- 📝 **Typography**: Primary font selection and styling
+- 📐 **Layout**: Page width and margin controls
+- 🔘 **Elements**: Border radius and form styling
 
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
+### Custom CSS Variables
 
-### Blocks
+The theme uses CSS custom properties for easy customization:
 
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
+```css
+:root {
+  --font-primary--family: /* Dynamic font family */
+  --page-width: /* Max page width */
+  --page-margin: /* Page margins */
+  --color-background: /* Background color */
+  --color-foreground: /* Text color */
+  --style-border-radius-inputs: /* Input border radius */
+}
+```
 
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
+### Adding Custom Styles
 
-## Schemas
+Use the `{% stylesheet %}` tag within sections for component-specific styles:
 
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
+```liquid
+{% stylesheet %}
+.my-custom-component {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+{% endstylesheet %}
+```
 
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
+## 📚 Development Guidelines
 
-  ```liquid
-  <div class="collection" style="--gap: {{ block.settings.gap }}px">
-    ...
-  </div>
+### Best Practices
 
-  {% stylesheet %}
-    .collection {
-      gap: var(--gap);
-    }
-  {% endstylesheet %}
+1. **Performance First**
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
-  ```
+   - Use critical CSS for above-the-fold content
+   - Minimize JavaScript usage
+   - Optimize images and assets
 
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
+2. **Accessibility**
 
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
+   - Use semantic HTML elements
+   - Include proper ARIA labels
+   - Ensure keyboard navigation
 
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
+3. **Mobile Responsive**
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
+   - Design mobile-first
+   - Test on various screen sizes
+   - Use flexible layouts
 
-## CSS & JavaScript
+4. **Code Organization**
+   - Keep sections focused and modular
+   - Use snippets for reusable code
+   - Follow Shopify naming conventions
 
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
+### Testing Checklist
 
-### `critical.css`
+- [ ] Mobile responsiveness
+- [ ] Page load performance
+- [ ] Accessibility compliance
+- [ ] Cross-browser compatibility
+- [ ] Theme settings functionality
 
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
+## 🤝 Contributing
 
-## Contributing
+We welcome contributions to improve the iStoore theme! Whether it's bug fixes, new features, or documentation improvements, your help is appreciated.
 
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
+### How to Contribute
 
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+3. **Make your changes** and test thoroughly
+4. **Commit your changes**: `git commit -m 'Add amazing feature'`
+5. **Push to the branch**: `git push origin feature/amazing-feature`
+6. **Open a Pull Request**
 
-## License
+### Development Guidelines
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
-# shopify-theme-istoore
+- Follow Shopify's [theme development best practices](https://shopify.dev/docs/storefronts/themes/best-practices)
+- Test on multiple devices and browsers
+- Ensure accessibility compliance
+- Document any new features or changes
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE.md](./LICENSE.md) file for details.
+
+## 🔗 Useful Resources
+
+- [Shopify Theme Development](https://shopify.dev/docs/storefronts/themes)
+- [Liquid Template Language](https://shopify.dev/docs/api/liquid)
+- [Theme Inspector Chrome Extension](https://chrome.google.com/webstore/detail/shopify-theme-inspector/fndnankcflemoafdeboboehphmiijkgp)
+- [Shopify CLI Documentation](https://shopify.dev/docs/api/shopify-cli)
+
+## 📞 Support
+
+For questions or support regarding this theme:
+
+- 📧 **Email**: [Your support email]
+- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/jp26198926/shopify-theme-istoore/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/jp26198926/shopify-theme-istoore/discussions)
+
+---
+
+<p align="center">
+  Made with ❤️ for the iStoore platform<br>
+  Built on Shopify's modern theme architecture
+</p>
